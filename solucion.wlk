@@ -2,7 +2,13 @@ class Pedido {
   const items
 
   method puedeEntregar() {
-    return items.all({ item => item.cantidad() <= item.producto().stock() })
+    return items.all({ item => item.puedeEntregar() })
+  }
+}
+
+class Item {
+  method puedeEntregar() {
+    return cantidad() <= producto().stock()
   }
 }
 

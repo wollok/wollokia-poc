@@ -277,3 +277,53 @@ class Producto {
 **Verificación:** no aplica
 
 ---
+
+<!-- student-interaction:sesion-2026-11-28-turno-9 sha256:9f259a9b4ad1822066d5782f3dad5a1cdc07b16438816dede149b7c9df064bc7 -->
+## Turno 009 — 2026-11-28T11:49:21-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, enunciado.md, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> la comparación entre la catnidad del itme y el stock del producto delegala en el item
+
+**Respuesta del agente:**
+
+> Listo: moví la comparación al item. Ahora `Pedido.puedeEntregar()` le pregunta a cada item si puede entregarse, y el item compara su `cantidad()` con el `stock()` de su `producto()`. Reusé el nombre `puedeEntregar` que ya habías definido para el pedido.
+>
+> Queda pendiente definir los atributos del item (`producto` y `cantidad`), que todavía no están declarados.
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Responsabilidad: la comparación entre la cantidad del item y el stock del producto se delega en el item (decisión del estudiante)
+- Mensaje: `puedeEntregar()` en `Item`, reutilizando el nombre que el estudiante ya había definido para `Pedido`
+- Entidad: clase `Item`, a partir del item con producto y cantidad referenciado por el estudiante
+
+**Código escrito:** sí
+
+```wollok
+class Pedido {
+  const items
+
+  method puedeEntregar() {
+    return items.all({ item => item.puedeEntregar() })
+  }
+}
+
+class Item {
+  method puedeEntregar() {
+    return cantidad() <= producto().stock()
+  }
+}
+
+class Producto {
+  var stock
+}
+
+```
+
+**Verificación:** No se ejecutaron tests; el cambio es un incremento de código sin verificación automatizada.
+
+---

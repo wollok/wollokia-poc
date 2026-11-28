@@ -67,3 +67,38 @@
 **Verificación:** no aplica
 
 ---
+
+<!-- student-interaction:sesion-2026-11-28-turno-3 sha256:803ae85894f9837ad2c5d487445cb4118132686ba468067482a1a1b053eabdfc -->
+## Turno 003 — 2026-11-28T11:27:56-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** enunciado.md, solucion.wlk, testSolucion.wtest, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> quiero hacer un objeto pedido que tenga una lista de items, cada itme tiene producto y cantidad
+
+**Respuesta del agente:**
+
+> Escribí el objeto `pedido` vacío en `solucion.wlk`. Falta una decisión para agregar la lista: ¿esa lista de items se puede modificar después de creado el pedido o queda fija?
+>
+> Con tu respuesta agrego `items` al objeto. La definición de cada item (producto y cantidad) la dejamos pendiente para el próximo incremento.
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Entidad: objeto `pedido` (nombre y tipo definidos por el estudiante)
+- Dato: `items` (lista) en `pedido`; pendiente de declarar porque no está definida su mutabilidad
+- Entidad: item con producto y cantidad; pendiente de definir
+
+**Código escrito:** sí
+
+```wollok
+object pedido {
+}
+
+```
+
+**Verificación:** no aplica
+
+---

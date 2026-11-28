@@ -156,3 +156,38 @@ object pedido {
 **Verificación:** no aplica
 
 ---
+
+<!-- student-interaction:sesion-2026-11-28-turno-6 sha256:a2377dbb1fc91f3f54e8d7bbbcb45d42f45ea59c1d080ffacbacddc4805e32b8 -->
+## Turno 006 — 2026-11-28T11:31:15-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, enunciado.md, instructions/wollok.md, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> claro, el pedido tiene que ser una clase
+
+**Respuesta del agente:**
+
+> Listo: reemplacé el `object pedido` por la clase `Pedido` con `const items`, sin valor inicial. Wollok exige que el nombre de la clase empiece con mayúscula, por eso quedó `Pedido`.
+>
+> Lo que sigue pendiente es definir cada item (producto y cantidad).
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Entidad: clase `Pedido`, en reemplazo del `object pedido` (decisión del estudiante)
+- Dato: `const items` sin valor inicial en la declaración; se inicializa al crear la instancia
+
+**Código escrito:** sí
+
+```wollok
+class Pedido {
+  const items
+}
+
+```
+
+**Verificación:** No se ejecutaron tests; se consultó la documentación oficial de Wollok para la sintaxis de clases y atributos sin valor inicial.
+
+---

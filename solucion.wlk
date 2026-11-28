@@ -1,2 +1,3 @@
-object pedido {
+class Pedido {
+  const items
 }

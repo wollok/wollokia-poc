@@ -4,7 +4,12 @@ Este experimento busca mejorar la materia Objetos 1 a partir de los avances de l
 
 ## Requisitos
 
-Antes de empezar, instalá:
+Antes de empezar, create un repo para vos:
+
+1. Usá este repositorio como template: hacé clic en **Use this template** y elegí **Create a new repository** para crear una copia en tu usuario de GitHub.
+2. Cloná el repositorio que acabás de crear en tu computadora y abrilo en Visual Studio Code.
+
+Luego, instalá:
 
 1. **Visual Studio Code:** descargalo e instalalo desde [code.visualstudio.com](https://code.visualstudio.com/).
 2. **Wollok:** seguí las instrucciones de instalación en [wollok.org](https://wollok.org/).
@@ -19,6 +24,8 @@ Antes de empezar, instalá:
    ```bash
    opencode
    ```
+
+   Si abrís OpenCode desde la aplicación de escritorio, seleccioná como proyecto la carpeta del repositorio que clonaste. En el prompt de OpenCode debe aparecer **Estudiante**.
 
 ## Actividad
 

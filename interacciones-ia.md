@@ -37,3 +37,33 @@
 **Verificación:** no aplica
 
 ---
+
+<!-- student-interaction:sesion-2026-11-28-turno-2 sha256:5535cd818b277f690e7d2a51c1e4f910ccd0b97422830f232503f33ee7926b12 -->
+## Turno 002 — 2026-11-28T11:26:50-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** enunciado.md, solucion.wlk, testSolucion.wtest, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> Quiero Saber si un pedido puede entregarse o no, para lo cual se consultará el stock de los productos solicitados
+>    y algunas otras condiciones que se detallarán a continuación. 
+
+**Respuesta del agente:**
+
+> Entendido: esa es la consulta del requerimiento 1. Para escribir código necesito una decisión de diseño que aún no diste: el enunciado no define qué objeto responde ni cómo se llama el mensaje.
+>
+> ¿Qué objeto y qué mensaje querés definir para esa consulta?
+>
+> Con eso escribo el primer incremento en `solucion.wlk` y dejamos el resto pendiente. Los detalles del stock y las otras condiciones los incorporamos en incrementos posteriores, cuando los definas.
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Ninguna.
+
+**Código escrito:** no
+
+**Verificación:** no aplica
+
+---

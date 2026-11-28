@@ -191,3 +191,46 @@ class Pedido {
 **Verificación:** No se ejecutaron tests; se consultó la documentación oficial de Wollok para la sintaxis de clases y atributos sin valor inicial.
 
 ---
+
+<!-- student-interaction:sesion-2026-11-28-turno-7 sha256:03ba7a79512977c84b94dcdfb1547a421c2d43fb971bc9f70b51fdb608ef8f0f -->
+## Turno 007 — 2026-11-28T11:32:36-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, enunciado.md, instructions/wollok.md, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> quiero que el producto tenga un stock, que es variable no se inicializa. Y el pedido se puede entregar si todos los items tienen una cantidad menor o igual a  la del stock del producto asociado.
+
+**Respuesta del agente:**
+
+> Agregué `class Producto` con `var stock` sin valor inicial, como dijiste (Wollok quiere mayúscula para el nombre de la clase).
+>
+> Para escribir la consulta en `Pedido` necesito el nombre del mensaje: ¿cómo querés llamar al mensaje que responde si el pedido se puede entregar?
+>
+> La condición sobre cantidades y stock la incorporo en ese método, y la definición de cada item sigue pendiente.
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Entidad: clase `Producto` con atributo `stock` variable y sin inicialización (decisión del estudiante)
+- Regla de negocio: un pedido se puede entregar si todos sus items tienen cantidad menor o igual al stock del producto asociado (decisión del estudiante)
+- Mensaje de consulta en `Pedido`: nombre pendiente de definir
+- Entidad item con producto y cantidad: definición pendiente
+
+**Código escrito:** sí
+
+```wollok
+class Pedido {
+  const items
+}
+
+class Producto {
+  var stock
+}
+
+```
+
+**Verificación:** no aplica
+
+---

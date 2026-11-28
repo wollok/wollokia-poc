@@ -129,3 +129,30 @@ object pedido {
 **Verificación:** no aplica
 
 ---
+
+<!-- student-interaction:sesion-2026-11-28-turno-5 sha256:85b1f17a093526fb33eaa943c63663d0e8525392bc7b9c8760611f9e91b0c1ed -->
+## Turno 005 — 2026-11-28T11:30:00-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, enunciado.md, instructions/wollok.md, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> que llegue por parametro, no le pongas valor inicial
+
+**Respuesta del agente:**
+
+> En Wollok los `object` no reciben parámetros: eso corresponde a una clase, donde `const items` se declara sin valor y se inicializa al crear la instancia. ¿Querés que `pedido` pase a ser una clase?
+>
+> Con tu respuesta escribo el cambio en `solucion.wlk`.
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Dato: `items` debe llegar por parámetro, sin valor inicial en la declaración (decisión del estudiante)
+
+**Código escrito:** no
+
+**Verificación:** no aplica
+
+---

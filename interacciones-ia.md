@@ -102,3 +102,30 @@ object pedido {
 **Verificación:** no aplica
 
 ---
+
+<!-- student-interaction:sesion-2026-11-28-turno-4 sha256:f0aa9eb1a68e00637ada1d9f7aefd2be599ec7869d98319c0756f7b7fe19cf5c -->
+## Turno 004 — 2026-11-28T11:28:59-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, enunciado.md, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> ponele const
+
+**Respuesta del agente:**
+
+> Bien, `items` queda como `const`. Para poder declararlo necesito el valor inicial: ¿con qué items querés que arranque esa lista?
+>
+> Después seguimos con la definición de cada item (producto y cantidad).
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Dato: `items` en `pedido` se declara con `const` (decisión del estudiante)
+
+**Código escrito:** no
+
+**Verificación:** no aplica
+
+---

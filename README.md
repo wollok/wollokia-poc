@@ -7,6 +7,8 @@ Este experimento busca mejorar la materia Objetos 1 a partir de los avances de l
 Antes de empezar, create un repo para vos:
 
 1. Usá este repositorio como template: hacé clic en **Use this template** y elegí **Create a new repository** para crear una copia en tu usuario de GitHub.
+<img width="1330" height="151" alt="image" src="https://github.com/user-attachments/assets/4de0c4c3-14da-4df2-bfc1-7016f9d08b6c" />
+
 2. Cloná el repositorio que acabás de crear en tu computadora y abrilo en Visual Studio Code.
 
 Luego, instalá:
@@ -26,6 +28,8 @@ Luego, instalá:
    ```
 
    Si abrís OpenCode desde la aplicación de escritorio, seleccioná como proyecto la carpeta del repositorio que clonaste. En el prompt de OpenCode debe aparecer **Estudiante**.
+   <img width="1626" height="504" alt="image" src="https://github.com/user-attachments/assets/3d4721e8-eb08-4f61-8d40-11d0090b4125" />
+
 
 ## Actividad
 

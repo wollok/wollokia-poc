@@ -234,3 +234,46 @@ class Producto {
 **Verificación:** no aplica
 
 ---
+
+<!-- student-interaction:sesion-2026-11-28-turno-8 sha256:0bd6ae37307d3385c833eeb5b859855bc663b7fe59823744464c06368cf7bcb3 -->
+## Turno 008 — 2026-11-28T11:34:05-03:00
+
+**Nivel de ayuda:** A3
+
+**Archivos involucrados:** solucion.wlk, enunciado.md, interacciones-ia.md
+
+**Mensaje del estudiante:**
+
+> ponele puedeEntregar al método.
+
+**Respuesta del agente:**
+
+> Agregué `method puedeEntregar()` en `Pedido` con la condición que diste: para cada item, su `cantidad` tiene que ser menor o igual al `stock` de su `producto`.
+>
+> Queda pendiente definir el item (con `producto` y `cantidad`) y cómo se accede a esos datos desde el pedido. ¿Cómo querés modelar cada item?
+
+**Decisiones de diseño tomadas por el estudiante:**
+
+- Mensaje: `puedeEntregar()` en `Pedido`, con ese nombre definido por el estudiante
+- Cuerpo definido: todos los items deben tener cantidad menor o igual al stock de su producto
+
+**Código escrito:** sí
+
+```wollok
+class Pedido {
+  const items
+
+  method puedeEntregar() {
+    return items.all({ item => item.cantidad() <= item.producto().stock() })
+  }
+}
+
+class Producto {
+  var stock
+}
+
+```
+
+**Verificación:** no aplica
+
+---

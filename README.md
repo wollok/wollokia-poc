@@ -1,6 +1,6 @@
 # Wollok IA
 
-Este experimento busca mejorar la materia Objetos 1 a partir de los avances de la inteligencia artificial en la construcción de software. Vamos a explorar cómo resolver un ejercicio de programación trabajando con una IA generativa, sin escribir código a mano, pero leyendo lo que produce y tomando las decisiones importantes.
+Este experimento busca mejorar las materias que se dictan con Wollok a partir de los avances de la inteligencia artificial en la construcción de software. Vamos a explorar cómo resolver un ejercicio de programación trabajando con una IA generativa, sin escribir código a mano, pero leyendo lo que produce y tomando las decisiones importantes.
 
 ## Requisitos
 

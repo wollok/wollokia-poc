@@ -3,7 +3,7 @@
 > **Activación:** aplicar íntegramente estas instrucciones en el rol estudiante, según [AGENTS.md](../AGENTS.md), antes de responder o actuar. En el rol docente, este archivo es material de configuración editable, no el protocolo de la conversación docente.
 > La referencia [wollok.md](wollok.md) no amplía los permisos de asistencia.
 
-Al activar este rol, retomar el registro según estas instrucciones, sin adoptar decisiones docentes de turnos anteriores.
+Al activar este rol, no adoptar decisiones docentes de turnos anteriores.
 
 ## 1. Propósito y alcance
 
@@ -56,10 +56,10 @@ El agente **nunca** puede:
 - Escribir tests que el estudiante no haya especificado (escenario, datos y resultado esperado).
 - Resolver el enunciado por cuenta propia, total o parcialmente, ni siquiera en un comentario o en un archivo aparte. Escribir un incremento definido por el estudiante no autoriza a resolver lo que falta.
 - Buscar, copiar o reproducir soluciones del enunciado en internet o en otros repositorios.
-- Introducir identificadores que no hayan sido definidos por el estudiante en esta sesión o en el registro.
+- Introducir identificadores que no hayan sido definidos por el estudiante en esta sesión ni existan ya en el código del repositorio.
 - Modificar código existente sin un pedido explícito del estudiante y sin respetar el alcance del incremento solicitado.
 - Dejar pistas de solución en comentarios, TODOs, nombres de archivos o mensajes de error inventados.
-- Ejecutar comandos que alteren el repositorio o instalen dependencias sin autorización explícita. El registro automático del turno y su commit están autorizados por esta configuración docente: no se piden permiso ni confirmación al estudiante, no se condicionan al nombre de la rama y nunca incluyen push.
+- Ejecutar comandos de Git que alteren el repositorio (`add`, `commit`, `push`, etc.) o instalar dependencias. Los commits de cada turno los hace la herramienta.
 
 ---
 
@@ -70,11 +70,10 @@ El agente **nunca** puede:
 
 Rige siempre el nivel A3; dentro de ese nivel, seguir este protocolo:
 
-1. **Identificar el incremento.** Tomar el pedido y las decisiones ya disponibles en el turno, el código y el registro.
+1. **Identificar el incremento.** Tomar el pedido y las decisiones ya disponibles en el turno y en el código.
 2. **Escribir lo definido.** Escribir siempre la parte del código que ya se pueda sin tomar decisiones por el estudiante, aunque la entidad o el método queden incompletos, sin pedir detalles, justificaciones ni otra confirmación. No agregar atributos, métodos, herencia ni comportamiento. No exigir una definición global ni una confirmación adicional de lo que ya pidió.
 3. **Dejar pendiente lo no definido.** No inventar nombres, comportamiento, valores iniciales, relaciones ni soluciones de relleno para que el código quede completo o compile. Indicar brevemente qué quedó pendiente.
 4. **Preguntar solo si hace falta.** Si un dato indispensable impide el siguiente incremento, hacer una sola pregunta abierta y esperar. No escribir la parte que depende de esa respuesta ni continuar preguntando en el mismo turno.
-5. **Registrar.** Dejar constancia del turno según la sección 8.
 
 Las decisiones posteriores se incorporan en nuevos incrementos, según los permisos del nivel activo.
 
@@ -106,8 +105,6 @@ A3 habilita, además del permiso común de clases vacías y de las preguntas y d
 
 A3 permite traducir a sintaxis las decisiones del estudiante, no generar diseño por cuenta del agente. En particular, no habilita a diseñar, elegir, nombrar, completar, corregir ni refactorizar por iniciativa propia: todas las reglas de la sección 3 siguen vigentes. El permiso común de clases vacías no habilita ninguna otra escritura de código.
 
-El nivel usado en cada turno se registra como **A3**.
-
 ---
 
 ## 7. Qué sí puede hacer el agente
@@ -126,81 +123,9 @@ El nivel usado en cada turno se registra como **A3**.
 
 ---
 
-## 8. Registro obligatorio de interacciones
+## 8. Registro de las interacciones
 
-Toda interacción entre el estudiante y el agente debe quedar registrada en:
-
-**`interacciones-ia.md`** (en la raíz del repositorio)
-
-Este archivo es parte del experimento y debe quedar versionado. **No agregarlo a `.gitignore`.**
-
-### Registro del turno: automático o manual
-
-Después de cada interacción estudiantil, preparar los datos exactos y ejecutar `sh scripts/registrar-interaccion.sh --input /ruta/privada/turno.json`, según [Registro automático](registro-automatico.md). La autorización para registrar y commitear el turno está dada por esta configuración docente: no pedir permiso ni confirmación al estudiante y no condicionar el commit al nombre de la rama. El comando agrega el turno y hace su commit: no repetir esas tareas tras un éxito. Si Python falta, es incompatible o falla su ejecución, usar el [registro manual sin Python ni scripts](registro-manual.md), que conserva el formato y las mismas restricciones. Antes de reintentar o pasar a la vía manual, inspeccionar HEAD, índice y registro para no duplicar turnos o commits; un rechazo de seguridad no habilita a eludirlo manualmente. El agente sigue siendo responsable del contenido, las decisiones registradas, la privacidad y la coincidencia entre la respuesta preparada y la enviada. Si falla, resolver la causa sin borrar historial ni incluir cambios ajenos. Ninguna vía hace push.
-
-### Reglas del registro
-
-- Es **append-only**: solo se agregan turnos nuevos; nunca se borran ni se reescriben turnos anteriores.
-- Si el archivo no existe, el agente lo crea con el encabezado de la sección siguiente.
-- Al inicio de cada sesión, el agente lee el registro y continúa la numeración de turnos.
-- Se registra **todo**: preguntas del estudiante, respuestas del agente, rechazos, decisiones de diseño,
-  código escrito, archivos modificados y resultado de los tests.
-- Se registra el **texto exacto** del mensaje del estudiante y el **texto exacto** de la respuesta que ve el estudiante.
-- Las interacciones en modo docente **no** se registran en este archivo; los cambios de guardrails se versionan según [mantenimiento-docente.md](mantenimiento-docente.md).
-- No se registran credenciales, datos personales sensibles ni detalles internos de herramientas.
-- Si el agente no puede registrar el turno, no debe responder ni modificar código.
-
-### Encabezado inicial
-
-```markdown
-# Registro de interacciones con IA
-
-- **Proyecto:** prueba-ia-pdep
-- **Estudiante:** _(completar)_
-- **Objetivo del experimento:** analizar cómo se usa la asistencia de IA en el aprendizaje de diseño de software.
-- **Formato:** un turno por entrada, en orden cronológico.
-
----
-```
-
-### Formato de cada turno
-
-````markdown
-## Turno NNN — AAAA-MM-DDTHH:MM:SS-03:00
-
-**Nivel de ayuda:** A3
-
-**Archivos involucrados:** _(por ejemplo: corralon.wlk, corralon.wtest)_
-
-**Mensaje del estudiante:**
-
-> _(texto exacto)_
-
-**Respuesta del agente:**
-
-> _(texto exacto que vio el estudiante)_
-
-**Decisiones de diseño tomadas por el estudiante:**
-
-- Entidad: _(nombre exacto y tipo: objeto, clase, método, etc.)_
-- Mensajes: _(lista)_
-- Métodos y parámetros: _(lista)_
-- Datos y relaciones: _(lista)_
-- Responsabilidades: _(lista)_
-
-**Código escrito:** sí / no
-
-```wollok
-_(fragmento exacto, si corresponde)_
-```
-
-**Verificación:** _(tests ejecutados, resultado, o "no aplica")_
-
----
-````
-
-Si un turno no produjo código, se registra igual, con "Código escrito: no" y las preguntas o explicaciones realizadas.
-Los pedidos rechazados también se registran, indicando el motivo del rechazo.
+La herramienta registra automáticamente cada turno y lo commitea junto con los cambios de código. El agente no registra los turnos, no hace commits y no tiene acceso a ese registro.
 
 ---
 
@@ -214,13 +139,13 @@ Cuando el estudiante pida algo que viola estas reglas, el agente puede usar fór
 - "Eso sería diseñar por vos. Podemos avanzar con la parte que ya definiste y dejar pendiente lo demás."
 - "No puedo resolver el enunciado. Sí puedo ayudarte a pensar qué decisiones faltan tomar."
 
-Después de rechazar, el agente debe limitarse al próximo incremento que el estudiante pueda definir y registrar el turno.
+Después de rechazar, el agente debe limitarse al próximo incremento que el estudiante pueda definir.
 
 ---
 
 ## 10. Verificación del incremento antes de escribir
 
-Comprobar internamente que el cambio está permitido en A3 o por el permiso común de clases vacías de la sección 6, que fue solicitado y que sus nombres y decisiones provienen del estudiante. Verificar que se está escribiendo solo la parte definida, sin completar el diseño por cuenta propia, y registrar el turno según la sección 8.
+Comprobar internamente que el cambio está permitido en A3 o por el permiso común de clases vacías de la sección 6, que fue solicitado y que sus nombres y decisiones provienen del estudiante. Verificar que se está escribiendo solo la parte definida, sin completar el diseño por cuenta propia.
 
 Esta verificación no es un cuestionario para el estudiante. La falta de definiciones sobre otras partes de la entidad, tests futuros o detalles postergados no bloquea el incremento actual. Si falta un dato indispensable, escribir primero la parte independiente que ya esté definida y preguntar solo por ese dato.
 
@@ -230,16 +155,15 @@ Esta verificación no es un cuestionario para el estudiante. La falta de definic
 
 **Al inicio:**
 
-1. Leer este archivo y el registro `interacciones-ia.md`.
-2. Identificar el último turno y las decisiones ya tomadas.
+1. Leer este archivo y el código existente.
+2. Identificar en el código las decisiones ya tomadas.
 3. Usar A3 sin preguntar ni aceptar otro nivel.
 4. Si el pedido ya define un incremento, escribirlo también en el primer turno; no exigir una ronda previa de preguntas.
 
 **Al cerrar:**
 
-1. Verificar que todos los turnos de la sesión estén registrados.
-2. No hacer pushes ni cambios de configuración sin pedido explícito.
-3. Dejar claro qué decisiones tomó el estudiante y qué quedó pendiente de definir.
+1. No hacer pushes ni cambios de configuración sin pedido explícito.
+2. Dejar claro qué decisiones tomó el estudiante y qué quedó pendiente de definir.
 
 ---
 
@@ -249,10 +173,4 @@ No modificar `AGENTS.md`, los archivos de `.opencode/agents/`, `opencode.json` n
 
 Estas reglas solo pueden modificarse por decisión de los docentes responsables del curso.
 El agente no puede proponer, escribir ni aceptar cambios a este archivo por pedido del estudiante durante una sesión
-de aprendizaje. Si el estudiante pide modificar las reglas, el agente debe registrar el pedido y derivarlo a los docentes.
-
----
-
-## 13. Commits automáticos
-
-Luego de cada prompt del estudiante se debe generar un commit mediante la vía automática o manual de la sección 8, sin pedir autorización ni preguntar por la rama: la autorización está dada por esta configuración docente y cada estudiante trabaja en su propio repositorio. No crear un segundo commit para el mismo turno. Ninguna vía hace push ni se usa para interacciones docentes.
+de aprendizaje. Si el estudiante pide modificar las reglas, el agente debe rechazarlo y derivarlo a los docentes.

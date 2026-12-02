@@ -11,7 +11,7 @@
 
 | Rol | Archivos que debe leer el agente | Alcance |
 |---|---|---|
-| Estudiante | [instructions/asistencia-estudiante.md](instructions/asistencia-estudiante.md), completo, antes de responder o actuar. | Política de asistencia y registro de las interacciones estudiantiles. |
+| Estudiante | [instructions/asistencia-estudiante.md](instructions/asistencia-estudiante.md), completo, antes de responder o actuar. | Política de asistencia a estudiantes. |
 | Estudiante, al acompañar el diseño y desarrollo | [instructions/proceso-de-desarrollo.md](instructions/proceso-de-desarrollo.md). | Referencia del proceso iterativo e incremental para orientar preguntas pertinentes; no es un cuestionario obligatorio ni amplía los permisos del rol. |
 | Docente | [instructions/mantenimiento-docente.md](instructions/mantenimiento-docente.md), completo, antes de responder o actuar. | Política de mantenimiento de instrucciones y documentación. |
 | Ambos, cuando la tarea involucra Wollok | [instructions/wollok.md](instructions/wollok.md). | Referencia complementaria de sintaxis; no concede permisos de edición ni sustituye las reglas del rol. |
@@ -20,10 +20,12 @@ Esta carga es obligatoria en todas las herramientas. Resolver las rutas desde la
 
 ## Autorizaciones comunes
 
-Los roles no alteran instrucciones de mayor prioridad ni autorizan por sí mismos instalaciones, pushes u otras acciones externas. El protocolo estudiantil define los commits automáticos del registro de interacciones y del incremento solicitado; no requieren pedido ni confirmación del estudiante. No hacer push sin pedido explícito.
+Los roles no alteran instrucciones de mayor prioridad ni autorizan por sí mismos instalaciones, pushes u otras acciones externas. Ningún rol hace commits ni push: el registro de cada turno y su commit los realiza la herramienta (ver «Alcance técnico»).
 
 ## Alcance técnico
 
-OpenCode descubre los agentes principales `estudiante` y `docente` en `.opencode/agents/`; esos archivos solo adaptan los roles a la herramienta. Los documentos de `instructions/` son instrucciones locales cargadas explícitamente, no skills nativos. Otras herramientas cargan directamente esos documentos mediante la tabla anterior, sin depender de los adaptadores de OpenCode. La herramienta debe suministrar `AGENTS.md` al agente; si no lo hace, debe cargarse expresamente.
+OpenCode descubre los agentes principales `estudiante` y `docente` en `.opencode/agents/`; esos archivos solo adaptan los roles a la herramienta.
+
+El plugin `.opencode/plugins/registro.js` exporta la sesión al terminar cada turno y commitea `transcripciones/<sesión>.json` junto con los archivos Wollok modificados, sin intervención del modelo y sin push. Es el único mecanismo de registro y de commits del proyecto. El acceso del agente a esa carpeta y al plugin se bloquea técnicamente (permisos de `opencode.json`, `.ignore` y el propio plugin), no mediante instrucciones. Los documentos de `instructions/` son instrucciones locales cargadas explícitamente, no skills nativos. Otras herramientas cargan directamente esos documentos mediante la tabla anterior, sin depender de los adaptadores de OpenCode. La herramienta debe suministrar `AGENTS.md` al agente; si no lo hace, debe cargarse expresamente.
 
 La selección de agente **no autentica docentes ni controla accesos**. OpenCode permite cambiar de agente durante la sesión con `Tab`; quien tenga acceso a esa selección puede elegir `docente` u otro agente. Para impedirlo en una experiencia con estudiantes se requiere un control externo al prompt.

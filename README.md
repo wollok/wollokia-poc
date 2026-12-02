@@ -37,9 +37,19 @@ Leé `enunciado.md` y resolvé el ejercicio en los archivos `solucion.wlk` y `te
 
 La idea es no escribir el código manualmente: pedile a la IA lo que querés. Ella va a hacerte preguntas sobre algunas decisiones conceptuales y escribir el código por vos. Podés revisar cómo cambian los archivos para orientarte y comprender mejor las decisiones.
 
+## Registro de la sesión
+
+Como parte de la investigación, el repositorio incluye un plugin de OpenCode (`.opencode/plugins/registro.js`) que, al terminar cada respuesta, guarda la conversación completa en la carpeta `transcripciones/` y la commitea automáticamente, junto con los cambios en los archivos Wollok (`.wlk`, `.wtest`). Se registran tus mensajes y las respuestas de la IA tal como aparecieron, junto con el modelo usado, los tiempos y los archivos modificados. Las rutas de tu computadora se reemplazan por `.` y `~`. El plugin no hace push.
+
+Por eso:
+
+- usá **OpenCode 2** o posterior (el plugin no funciona con versiones 1.x);
+- no escribas en el chat datos personales que no quieras compartir;
+- no borres ni modifiques la carpeta `transcripciones/` ni el plugin.
+
 ## Entregable
 
-Al terminar, el repositorio de GitHub debe incluir todo el trabajo realizado, incluidos los cambios y los commits que vaya generando la herramienta. **Al finalizar, es importante subir los cambios con `git push`.**
+Al terminar, el repositorio de GitHub debe incluir todo el trabajo realizado, incluidos los cambios y los commits que vaya generando la herramienta, y la carpeta `transcripciones/`. **Al finalizar, es importante subir los cambios con `git push`.**
 
 Luego, completá la **encuesta de la actividad: https://forms.gle/1RfqtBDEXWsQVk5h8**
 

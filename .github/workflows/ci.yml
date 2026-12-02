@@ -19,3 +19,9 @@ jobs:
 
       - run: wollok test --skipValidations -p ./
         name: Run tests
+
+      - name: Check session transcripts
+        run: |
+          if ! ls transcripciones/*.json >/dev/null 2>&1; then
+            echo "::warning::No hay transcripciones en transcripciones/. ¿Se usó OpenCode 2 con el plugin del repositorio?"
+          fi
